@@ -84,7 +84,7 @@ btnGuardar.addEventListener('click', async () => {
     };
 
     try {
-        const respuesta = await fetch('http://localhost:8080/api/puntuaciones', {
+        const respuesta = await fetch('https://api-web-educativa.onrender.com', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
