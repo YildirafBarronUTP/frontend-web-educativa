@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Adivina el Animal!</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="fondo-principal">
+
+    <nav class="navbar-infantil">
+        <a href="index.html" class="btn-nav activo" title="Sonidos">🔊</a>
+        <a href="pages/memoria.html" class="btn-nav" title="Memoria">🃏</a>
+    </nav>
+
+    <div class="contenedor-principal">
+        <header>
+            <h1>¿Quién hace ese sonido?</h1>
+            
+            <div class="panel-registro">
+                <input type="text" id="nombre-nino" placeholder="Nombre del jugador" autocomplete="off">
+                <div class="puntuacion">Estrellas: <span id="score">0</span> ⭐</div>
+                <button id="btn-guardar" class="btn-accion">💾 Guardar Puntuación</button>
+            </div>
+        </header>
+
+        <main>
+            <button id="btn-reproducir" class="btn-gigante">
+                🔊 ¡Escuchar Sonido!
+            </button>
+
+            <div id="opciones-animales" class="grilla-opciones oculto">
+            </div>
+            
+            <div id="mensaje-feedback" class="mensaje"></div>
+        </main>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

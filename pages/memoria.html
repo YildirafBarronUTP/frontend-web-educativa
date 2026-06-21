@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego de Memoria - Animales</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="fondo-memoria">
+
+    <nav class="navbar-infantil">
+        <a href="../index.html" class="btn-nav" title="Sonidos">🔊</a>
+        <a href="memoria.html" class="btn-nav activo" title="Memoria">🃏</a>
+    </nav>
+
+    <div class="contenedor-principal">
+        <h1>¡Encuentra las Parejas!</h1>
+        <p id="instrucciones" style="font-size: 1.3em; font-weight: bold;">¡Voltea dos cartas iguales!</p>
+
+        <div class="tablero-memoria" id="tablero">
+            </div>
+    </div>
+
+    <script>
+        const baseAnimales = [
+            { id: 'vaca', img: '../assets/img/vaca.png', audio: '../assets/audio/vaca.mp3' },
+            { id: 'caballo', img: '../assets/img/caballo.png', audio: '../assets/audio/caballo.mp3' },
+            { id: 'perro', img: '../assets/img/perro.png', audio: '../assets/audio/perro.mp3' }
+        ];
+
+        let cartasData = [...baseAnimales, ...baseAnimales].sort(() => 0.5 - Math.random());
+        
+        const tablero = document.getElementById('tablero');
+        const instrucciones = document.getElementById('instrucciones');
+        
+        let primeraCarta = null;
+        let segundaCarta = null;
+        let bloqueandoTablero = false;
+        let parejasEncontradas = 0;
+
+        function crearTablero() {
+            cartasData.forEach((animal, indice) => {
+                const carta = document.createElement('div');
+                carta.classList.add('carta-memoria');
+                carta.dataset.id = animal.id;
+                carta.dataset.indice = indice;
+
+                carta.innerHTML = `
+                    <div class="cara cara-atras">❓</div>
+                    <div class="cara cara-adelante" style="background-image: url('${animal.img}')"></div>
+                `;
+
+                carta.addEventListener('click', voltearCarta);
+                tablero.appendChild(carta);
+            });
+        }
+
+        function voltearCarta() {
+            if (bloqueandoTablero) return;
+            if (this === primeraCarta) return;
+
+            this.classList.add('volteada');
+
+            if (!primeraCarta) {
+                primeraCarta = this;
+                return;
+            }
+
+            segundaCarta = this;
+            verificarPareja();
+        }
+
+        function verificarPareja() {
+            let esPareja = primeraCarta.dataset.id === segundaCarta.dataset.id;
+
+            if (esPareja) {
+                deshabilitarCartas();
+            } else {
+                unvoltearCartas();
+            }
+        }
+
+        function deshabilitarCartas() {
+            const animalEncontrado = baseAnimales.find(a => a.id === primeraCarta.dataset.id);
+            const audio = new Audio(animalEncontrado.audio);
+            audio.play();
+
+            instrucciones.textContent = "¡Excelente! 🎉";
+            instrucciones.style.color = "#32CD32";
+
+            primeraCarta.removeEventListener('click', voltearCarta);
+            segundaCarta.removeEventListener('click', voltearCarta);
+
+            parejasEncontradas++;
+            resetearVariables();
+
+            if (parejasEncontradas === 3) {
+                setTimeout(() => {
+                    instrucciones.textContent = "¡Ganaste todo! 🏆";
+                }, 1000);
+            }
+        }
+
+        function unvoltearCartas() {
+            bloqueandoTablero = true;
+            instrucciones.textContent = "¡Intenta otra vez! ❌";
+            instrucciones.style.color = "#FF4500";
+
+            setTimeout(() => {
+                primeraCarta.classList.remove('volteada');
+                segundaCarta.classList.remove('volteada');
+                instrucciones.textContent = "¡Voltea dos cartas iguales!";
+                instrucciones.style.color = "#333";
+                resetearVariables();
+            }, 1000);
+        }
+
+        function resetearVariables() {
+            primeraCarta = null;
+            segundaCarta = null;
+            bloqueandoTablero = false;
+        }
+
+        crearTablero();
+    </script>
+</body>
+</html>
